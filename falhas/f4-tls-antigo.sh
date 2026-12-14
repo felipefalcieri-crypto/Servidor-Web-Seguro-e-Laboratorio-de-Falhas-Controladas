@@ -28,6 +28,13 @@ CLI_CIPHERS='ALL:@SECLEVEL=0'
     fi
   done
   echo
+  echo "Suítes AEAD em TLS 1.2 (aceitas desde a alteração TLS 1.2):"
+  for c in ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES256-GCM-SHA384; do
+    r=$(echo | timeout 10 openssl s_client -connect "$DOMINIO:443" -servername "$DOMINIO" -tls1_2 \
+        -cipher "$c" 2>&1 | sed -n 's/.*Cipher is \([^ ]*\).*/\1/p' | head -1 || true)
+    [ -n "$r" ] && [ "$r" != "(NONE)" ] && echo "  $c: aceita" || echo "  $c: recusada"
+  done
+  echo
   echo "Suítes CBC oferecidas em TLS 1.2:"
   for c in ECDHE-RSA-AES128-SHA ECDHE-RSA-AES256-SHA ECDHE-RSA-AES128-SHA256 AES128-SHA AES256-SHA; do
     r=$(echo | timeout 10 openssl s_client -connect "$DOMINIO:443" -servername "$DOMINIO" -tls1_2 \

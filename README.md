@@ -6,7 +6,7 @@
 | SANs | `loja.mercado-cedro.lab`, `pagamentos.mercado-cedro.lab`, `cdn.mercado-cedro.lab` |
 | Validade | Raiz 10 anos · Intermediária 5 anos · Servidor 60 dias · Cliente 30 dias |
 | Assinatura | CAs: RSA 3072 · Servidor e cliente: RSA 3072 (SHA-256) |
-| TLS | Somente TLS 1.3 · Curva: secp256r1 · Suítes: `TLS_AES_128_GCM_SHA256`, `TLS_AES_256_GCM_SHA384` |
+| TLS | TLS 1.2 e 1.3 (1.0/1.1 recusados) · Curva: secp256r1 · TLS 1.3: `TLS_AES_128_GCM_SHA256`, `TLS_AES_256_GCM_SHA384` · TLS 1.2: `ECDHE-RSA-AES128-GCM-SHA256`, `ECDHE-RSA-AES256-GCM-SHA384` |
 | Argon2id | ~350 ms · memória máx. 192 MiB · 2 threads |
 
 Os parâmetros ficam em [`ficha.env`](ficha.env); todos os scripts leem dali.
@@ -77,7 +77,8 @@ openssl verify -CAfile $RAIZ ca/intermediaria/certs/intermediaria.cert.pem
 openssl verify -CAfile $RAIZ -untrusted ca/intermediaria/certs/intermediaria.cert.pem ca/emitidos/servidor/servidor.cert.pem
 openssl crl -in ca/intermediaria/crl/intermediaria.crl.pem -noout -text
 echo | openssl s_client -connect $D:443 -servername $D -CAfile $RAIZ -verify_hostname $D   # TLSv1.3, prime256v1
-echo | openssl s_client -connect $D:443 -tls1_2                                               # recusado
+echo | openssl s_client -connect $D:443 -servername $D -CAfile $RAIZ -tls1_2                  # TLSv1.2, ECDHE-RSA-AES*-GCM
+echo | openssl s_client -connect $D:443 -tls1_1 -cipher 'ALL:@SECLEVEL=0'                   # recusado
 falhas/testssl.sh/testssl.sh --add-ca $RAIZ -p -E -f -S $D:443
 curl --cacert $RAIZ -I https://$D/                                    # HSTS
 curl --cacert $RAIZ -o /dev/null -w '%{http_code}\n' https://$D/admin # 403 sem certificado
