@@ -1,6 +1,6 @@
 # Etapa 8 — Dados em repouso (AES-GCM, DEK por arquivo)
 
-- **Data / hora início:** 2026-12-11 13:06
+- **Data / hora início:** 2026-12-11
 - **Autor(es):** Felipe Macedo
 - **Máquina:** Felipe — Windows 11 + WSL 2 (Ubuntu), Docker Desktop
 - **Ficha:** 07 — loja.mercado-cedro.lab

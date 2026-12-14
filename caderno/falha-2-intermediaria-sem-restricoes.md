@@ -1,6 +1,6 @@
 # Falha 2 — Intermediária sem pathLen e keyUsage
 
-- **Data / hora início:** 2026-12-11 13:22
+- **Data / hora início:** 2026-12-11
 - **Autor(es):** Felipe Macedo
 - **Máquina:** Felipe — Windows 11 + WSL 2 (Ubuntu), Docker Desktop; Chrome no Windows
 - **Ficha:** 07 — loja.mercado-cedro.lab

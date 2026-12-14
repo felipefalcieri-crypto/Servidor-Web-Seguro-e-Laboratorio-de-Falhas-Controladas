@@ -112,9 +112,3 @@ Façam numa branch: `git switch -c falhas`. Cada script imprime os próximos pas
 Python (`ssl.create_default_context`) e Go (se instalado).
 
 Correção de todas: `docker compose up -d --force-recreate` sem as variáveis (volta à config segura).
-
-## Regras
-
-- Nada de chave, senha, `.p12` ou `app.env` no Git (ver `.gitignore`); confira com `git status` antes de cada commit.
-- Dados 100% sintéticos. As chaves não saem do laboratório.
-- Ao final do projeto, apague `cliente/*/**.curl.key.pem` (cópia sem senha usada só nos testes).
